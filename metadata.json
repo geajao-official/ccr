@@ -1,0 +1,6 @@
+{
+  "name": "CCR 3D Virtual Campus",
+  "description": "Interactive 3D architectural model and virtual campus tour of Rangpur Cadet College (CCR), Bangladesh, for students and alumni.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
