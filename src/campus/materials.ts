@@ -41,6 +41,8 @@ export interface CampusMaterials {
   houseYellow: THREE.MeshStandardMaterial;
   houseGreen: THREE.MeshStandardMaterial;
   courtBasketball: THREE.MeshStandardMaterial;
+  courtTennis: THREE.MeshStandardMaterial;
+  shahidRed: THREE.MeshStandardMaterial;
   lampGlow: THREE.MeshStandardMaterial;
   contactShadowTex: THREE.CanvasTexture;
   textures: THREE.Texture[];
@@ -126,16 +128,18 @@ export function createFlagTexture(
     ctx.arc(112, 80, 44, 0, Math.PI * 2);
     ctx.fill();
   } else if (kind === 'ccr') {
-    ctx.fillStyle = '#e87222';
-    ctx.fillRect(0, 0, 256, 160);
-    ctx.strokeStyle = '#fff5e6';
-    ctx.lineWidth = 8;
-    ctx.strokeRect(12, 12, 232, 136);
-    ctx.fillStyle = '#fff5e6';
-    ctx.font = '700 48px "Plus Jakarta Sans", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('CCR', 128, 82);
+    // Exact CCR College Flag from Untitled_c17a6ae6.png:
+    // Left vertical orange hoist band (~24%) + Navy Blue / Yellow / Green horizontal stripes
+    const hoistW = Math.round(256 * 0.24);
+    const stripeH = 160 / 3;
+    ctx.fillStyle = '#f57e32';
+    ctx.fillRect(0, 0, hoistW, 160);
+    ctx.fillStyle = '#181d4c';
+    ctx.fillRect(hoistW, 0, 256 - hoistW, stripeH);
+    ctx.fillStyle = '#f8ed18';
+    ctx.fillRect(hoistW, stripeH, 256 - hoistW, stripeH);
+    ctx.fillStyle = '#08b314';
+    ctx.fillRect(hoistW, stripeH * 2, 256 - hoistW, 160 - stripeH * 2);
   } else {
     const bg =
       kind === 'blue' ? '#2261b8' : kind === 'yellow' ? '#d99b18' : '#1f7a4c';
@@ -383,34 +387,96 @@ export function createCampusMaterials(
   poolTileMap.wrapS = THREE.ClampToEdgeWrapping;
   poolTileMap.wrapT = THREE.ClampToEdgeWrapping;
 
-  // Basketball Court markings on terracotta red Parade Deck
-  const bballC = makeCanvas(512, 256);
+  // Single crisp vertical N-S Basketball court markings (used 5x side-by-side)
+  const bballC = makeCanvas(256, 512);
   {
     const { ctx } = bballC;
-    ctx.fillStyle = '#b4342d';
-    ctx.fillRect(0, 0, 512, 256);
-    // Two side-by-side crisp court outlines
-    ctx.strokeStyle = 'rgba(255,252,245,0.82)';
-    ctx.lineWidth = 4;
-    [
-      [22, 26, 212, 204],
-      [278, 26, 212, 204],
-    ].forEach(([cx, cy, cw, ch]) => {
-      ctx.strokeRect(cx, cy, cw, ch);
-      ctx.beginPath();
-      ctx.moveTo(cx + cw / 2, cy);
-      ctx.lineTo(cx + cw / 2, cy + ch);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(cx + cw / 2, cy + ch / 2, 24, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.strokeRect(cx, cy + ch / 2 - 36, 46, 72);
-      ctx.strokeRect(cx + cw - 46, cy + ch / 2 - 36, 46, 72);
-    });
+    // Deep terracotta-orange playing surface framed by crisp white lines
+    ctx.fillStyle = '#9c322b';
+    ctx.fillRect(0, 0, 256, 512);
+    ctx.fillStyle = '#b93f32';
+    ctx.fillRect(14, 14, 228, 484);
+
+    ctx.strokeStyle = 'rgba(255,252,245,0.9)';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(14, 14, 228, 484);
+
+    // Half-court line & center circle
+    ctx.beginPath();
+    ctx.moveTo(14, 256);
+    ctx.lineTo(242, 256);
+    ctx.stroke();
+
+    ctx.fillStyle = '#235c8f';
+    ctx.beginPath();
+    ctx.arc(128, 256, 36, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Painted keys & 3-point arcs (top and bottom)
+    ctx.fillStyle = '#235c8f';
+    ctx.fillRect(86, 14, 84, 108);
+    ctx.strokeRect(86, 14, 84, 108);
+    ctx.beginPath();
+    ctx.arc(128, 122, 34, 0, Math.PI);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(128, 48, 92, 0.14 * Math.PI, 0.86 * Math.PI);
+    ctx.stroke();
+
+    ctx.fillRect(86, 390, 84, 108);
+    ctx.strokeRect(86, 390, 84, 108);
+    ctx.beginPath();
+    ctx.arc(128, 390, 34, Math.PI, 0);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(128, 464, 92, 1.14 * Math.PI, 1.86 * Math.PI);
+    ctx.stroke();
   }
   const bballMap = trackTex(configureTex(bballC.c, 1, 1, maxAniso, true));
   bballMap.wrapS = THREE.ClampToEdgeWrapping;
   bballMap.wrapT = THREE.ClampToEdgeWrapping;
+
+  // Single crisp horizontal E-W Tennis court markings (used 2x side-by-side)
+  const tennisC = makeCanvas(512, 256);
+  {
+    const { ctx } = tennisC;
+    // Deep court green apron + rich blue inner playing court
+    ctx.fillStyle = '#246b47';
+    ctx.fillRect(0, 0, 512, 256);
+    ctx.fillStyle = '#1f5b8f';
+    ctx.fillRect(42, 30, 428, 196);
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.92)';
+    ctx.lineWidth = 4;
+    // Doubles outer rectangle
+    ctx.strokeRect(42, 30, 428, 196);
+    // Singles inner sidelines
+    ctx.beginPath();
+    ctx.moveTo(42, 54);
+    ctx.lineTo(470, 54);
+    ctx.moveTo(42, 202);
+    ctx.lineTo(470, 202);
+    // Service lines
+    ctx.moveTo(148, 54);
+    ctx.lineTo(148, 202);
+    ctx.moveTo(364, 54);
+    ctx.lineTo(364, 202);
+    // Center service line
+    ctx.moveTo(148, 128);
+    ctx.lineTo(364, 128);
+    // Center net dashed mark & baseline notches
+    ctx.moveTo(256, 22);
+    ctx.lineTo(256, 234);
+    ctx.moveTo(42, 128);
+    ctx.lineTo(54, 128);
+    ctx.moveTo(470, 128);
+    ctx.lineTo(458, 128);
+    ctx.stroke();
+  }
+  const tennisMap = trackTex(configureTex(tennisC.c, 1, 1, maxAniso, true));
+  tennisMap.wrapS = THREE.ClampToEdgeWrapping;
+  tennisMap.wrapT = THREE.ClampToEdgeWrapping;
 
   // Contact shadow
   const shC = makeCanvas(128, 128);
@@ -732,8 +798,22 @@ export function createCampusMaterials(
     courtBasketball: trackMat(
       new THREE.MeshStandardMaterial({
         map: bballMap,
-        roughness: 0.86,
+        roughness: 0.84,
         metalness: 0.02,
+      })
+    ),
+    courtTennis: trackMat(
+      new THREE.MeshStandardMaterial({
+        map: tennisMap,
+        roughness: 0.82,
+        metalness: 0.02,
+      })
+    ),
+    shahidRed: trackMat(
+      new THREE.MeshStandardMaterial({
+        color: 0xc94f55,
+        roughness: 0.8,
+        metalness: 0.03,
       })
     ),
     lampGlow: trackMat(

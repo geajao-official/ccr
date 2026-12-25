@@ -115,6 +115,8 @@ export default function MiniMap({
           {/* Football Ground (L-shaped green) */}
           <rect {...mapRect(-94, -72, -34, -18)} fill="#258a40" stroke="#111" strokeWidth={0.7} />
           <rect {...mapRect(-94, -18, -80, 16)} fill="#258a40" stroke="#111" strokeWidth={0.7} />
+          {/* Ceremonial 2-Flag Stand (east front in Football Ground) */}
+          <rect {...mapRect(-37.6, -48.2, -34.8, -41.8)} fill="#e87222" stroke="#fff" strokeWidth={0.5} />
 
           {/* Games Store (light grey) */}
           <rect {...mapRect(-74, -12, -50, 17)} fill="#b9bdc2" stroke="#111" strokeWidth={0.7} />
@@ -127,8 +129,19 @@ export default function MiniMap({
           {/* Auditorium (dark grey inside New Academic) */}
           <rect {...mapRect(-5, -53, 17, -37)} fill="#6f747a" stroke="#111" strokeWidth={0.7} />
 
-          {/* Parade Ground + Basketball (red) */}
+          {/* Parade Ground + 5 Basketball + 2 Tennis Courts (red) */}
           <rect {...mapRect(-44, -15, 9, 13)} fill="#d62828" stroke="#111" strokeWidth={0.7} opacity={0.92} />
+          {[0, 1, 2, 3, 4].map((i) => (
+            <rect
+              key={`bb-${i}`}
+              {...mapRect(-25.4 + i * 6.85, -13.8, -19.5 + i * 6.85, -2.4)}
+              fill="#b93f32"
+              stroke="#fff"
+              strokeWidth={0.4}
+            />
+          ))}
+          <rect {...mapRect(-25.25, 2.1, -9.65, 10.5)} fill="#1f5b8f" stroke="#fff" strokeWidth={0.45} />
+          <rect {...mapRect(-7.85, 2.1, 7.75, 10.5)} fill="#1f5b8f" stroke="#fff" strokeWidth={0.45} />
 
           {/* Re-draw mid-left vertical road segment over red box like original blueprint */}
           <rect {...mapRect(-31.2, -16, -26.8, 15)} fill="#3b5bdb" opacity={0.85} />
@@ -152,20 +165,25 @@ export default function MiniMap({
             opacity={0.75}
           />
 
-          {/* Old Academic (yellow bottom-left) */}
-          <rect {...mapRect(-94, 34, -32, 74)} fill="#f2d024" stroke="#111" strokeWidth={0.7} />
+          {/* Old Academic (2-floor H-shaped yellow block bottom-left) */}
+          <rect {...mapRect(-94, 34, -84, 74)} fill="#f2d024" stroke="#111" strokeWidth={0.7} />
+          <rect {...mapRect(-56, 34, -46, 74)} fill="#f2d024" stroke="#111" strokeWidth={0.7} />
+          <rect {...mapRect(-84, 49, -56, 59)} fill="#f2d024" stroke="#111" strokeWidth={0.7} />
 
-          {/* 3-Storey H-Shaped Houses (dark maroon) */}
+          {/* 3-Storey H-Shaped Houses (floor-coded BJH Green / TH Yellow / OFH Blue) */}
           <rect {...mapRect(-25, 33, -14, 75)} fill="#7a1218" stroke="#111" strokeWidth={0.6} />
           <rect {...mapRect(11, 33, 21, 67)} fill="#7a1218" stroke="#111" strokeWidth={0.6} />
           <rect {...mapRect(-14, 44, 11, 54)} fill="#7a1218" stroke="#111" strokeWidth={0.6} />
           <rect {...mapRect(-5, 54, 4, 68)} fill="#7a1218" stroke="#111" strokeWidth={0.6} />
 
+          {/* Shahid Minar (between H Academic and H House) */}
+          <rect {...mapRect(-40.5, 45.8, -30.5, 62.2)} fill="#c94f55" stroke="#fff" strokeWidth={0.55} />
+
           {/* Canteen (pink) */}
           <rect {...mapRect(-10, 69, -3, 76)} fill="#f4b6c2" stroke="#111" strokeWidth={0.6} />
 
-          {/* Dining Hall (orange) */}
-          <rect {...mapRect(4, 69, 22, 78)} fill="#e87e1e" stroke="#111" strokeWidth={0.6} />
+          {/* Dining Hall (orange, shifted east toward Hospital) */}
+          <rect {...mapRect(9.5, 69, 25, 78)} fill="#e87e1e" stroke="#111" strokeWidth={0.6} />
 
           {/* Hospital (lime green) */}
           <rect {...mapRect(37, 68, 52, 77)} fill="#a7c957" stroke="#111" strokeWidth={0.6} />

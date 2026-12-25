@@ -58,7 +58,7 @@ const TREE_EXCLUSIONS: ExclusionBox[] = [
   { x1: -27, x2: 22, z1: -74, z2: -17 }, // New Academic + Auditorium
   { x1: -46, x2: 11, z1: -17, z2: 15 }, // Parade + Basketball
   { x1: 11, x2: 26, z1: -17, z2: 21 }, // Mosque
-  { x1: -96, x2: -30, z1: 32, z2: 76 }, // Old Academic
+  { x1: -96, x2: -23, z1: 32, z2: 76 }, // Old Academic + Shaheed Minar plaza
   { x1: -27, x2: 23, z1: 31, z2: 77 }, // H-Houses + Canteen + Dining
   { x1: 35, x2: 54, z1: 66, z2: 79 }, // Hospital
   { x1: 74, x2: 95, z1: 57, z2: 80 }, // Swimming Pool
@@ -599,45 +599,9 @@ export function buildCampusEnvironment(
   }
 
   // ===========================================================================
-  // 9. MOVING CAMPUS VEHICLES (along top horizontal & left/right roads)
+  // 9. INTERNAL CAMPUS ROADS — Vehicle-free pedestrian & drill roads
   // ===========================================================================
-  const buildVehicle = (colorHex: number, isBus = false) => {
-    const vg = new THREE.Group();
-    const bodyMat = new THREE.MeshStandardMaterial({
-      color: colorHex,
-      roughness: 0.42,
-      metalness: 0.28,
-    });
-    mats.materials.push(bodyMat);
-    if (isBus) {
-      addBox(vg, 6.2, 2.3, 2.3, bodyMat, 0, 1.55, 0);
-      addBox(vg, 5.8, 0.75, 2.36, mats.windowGlass, 0, 1.95, 0, false, false);
-    } else {
-      addBox(vg, 3.8, 0.85, 1.85, bodyMat, 0, 0.75, 0);
-      addBox(vg, 2.0, 0.72, 1.65, bodyMat, -0.15, 1.45, 0);
-      addBox(vg, 1.85, 0.56, 1.7, mats.windowGlass, -0.15, 1.45, 0, false, false);
-    }
-    return vg;
-  };
-
-  // Top road eastbound & westbound
-  const v1 = buildVehicle(0xe87222, true);
-  v1.position.set(-40, 0, -80.0);
-  group.add(v1);
-  vehicles.push({ group: v1, axis: 'x', dir: 1, speed: 9.5, min: -102, max: 102 });
-
-  const v2 = buildVehicle(0xf4f1ea, false);
-  v2.position.set(55, 0, -84.0);
-  v2.rotation.y = Math.PI;
-  group.add(v2);
-  vehicles.push({ group: v2, axis: 'x', dir: -1, speed: 12, min: -102, max: 102 });
-
-  // Central vertical road car
-  const v3 = buildVehicle(0x28568f, false);
-  v3.position.set(30.6, 0, -10);
-  v3.rotation.y = Math.PI / 2;
-  group.add(v3);
-  vehicles.push({ group: v3, axis: 'z', dir: 1, speed: 8.0, min: -74, max: 74 });
+  // All roads on the campus map are internal, so no buses or cars are rendered inside.
 
   // ===========================================================================
   // 10. SOARING BIRDS OVERHEAD

@@ -388,9 +388,9 @@ export function buildCampusBuildings(mats: CampusMaterials): BuildingsResult {
     // Courtyard paved walkway apron around Auditorium
     addBox(g, 36, 0.14, 24, mats.brickPath, 8, 0.07, -45, false, true);
 
-    // South portico facing Parade Ground + Basketball
-    addBox(g, 10.5, 4.0, 2.8, mats.stuccoCream, -2, 2.0, -17.8);
-    addBox(g, 11.4, 0.45, 3.5, mats.ccrOrange, -2, 4.15, -17.8);
+    // South portico facing Parade Ground + Courts
+    addBox(g, 10.5, 4.0, 2.2, mats.stuccoCream, -2, 2.0, -18.0);
+    addBox(g, 11.4, 0.45, 2.8, mats.ccrOrange, -2, 4.15, -18.0);
     addSign(
       g,
       'NEW ACADEMIC BUILDING',
@@ -405,6 +405,14 @@ export function buildCampusBuildings(mats: CampusMaterials): BuildingsResult {
       -18.92,
       0
     );
+
+    // Ceremonial 2-Flag Stand (BD + CCR College Flag) — placed in the east front of Football Ground
+    // facing New Academic Building across the central-west campus road
+    addBox(g, 2.6, 0.24, 6.2, mats.brick, -36.2, 0.12, -45);
+    addBox(g, 2.1, 0.22, 5.5, mats.stuccoCream, -36.2, 0.35, -45);
+    addBox(g, 1.65, 0.18, 4.8, mats.ccrOrange, -36.2, 0.55, -45);
+    addFlag(g, 'bd', -36.2, 0.64, -46.5, 11.4, 0.0);
+    addFlag(g, 'ccr', -36.2, 0.64, -43.5, 11.4, 1.15);
 
     // Rooftop details
     addRoofDetails(g, -14, nRoof, -64, true);
@@ -465,116 +473,152 @@ export function buildCampusBuildings(mats: CampusMaterials): BuildingsResult {
   }
 
   // ===========================================================================
-  // 5. OLD ACADEMIC BUILDING — Large bottom-left yellow quadrangle (-63, 54)
-  //    Bounds: x: -94..-32 (62), z: +34..+74 (40)
+  // 5. OLD ACADEMIC BUILDING — 2-Storey H-Shaped Heritage Block (-70, 54)
+  //    Bounds: x: -94..-46 (48), z: +34..+74 (40)
+  //    Two long N-S wings facing Main Gate side (west) & Houses/Shaheed Minar (east)
   // ===========================================================================
   {
     const g = new THREE.Group();
     group.add(g);
 
-    // 4-wing courtyard quadrangle (2 tall heritage storeys)
-    const rN = addModernistWing(g, 62, 11, -63, 39.5, 2, mats.oldAcademic, mats.stuccoCream, 3.9, 'x');
-    addModernistWing(g, 62, 11, -63, 68.5, 2, mats.oldAcademic, mats.stuccoCream, 3.9, 'x');
-    addModernistWing(g, 11, 20, -88.5, 54, 2, mats.oldAcademic, mats.stuccoCream, 3.9, 'z');
-    addModernistWing(g, 11, 20, -37.5, 54, 2, mats.oldAcademic, mats.stuccoCream, 3.9, 'z');
+    // West long wing (Main Gate side): x:-94..-84 (10x40)
+    addModernistWing(g, 10, 40, -89, 54, 2, mats.oldAcademic, mats.stuccoCream, 3.85, 'z');
+    // East long wing (Houses & Shaheed Minar side): x:-56..-46 (10x40)
+    const rE = addModernistWing(g, 10, 40, -51, 54, 2, mats.oldAcademic, mats.stuccoCream, 3.85, 'z');
+    // Central connecting bridge: x:-84..-56 (28x10)
+    addModernistWing(g, 28, 10, -70, 54, 2, mats.oldAcademic, mats.stuccoCream, 3.85, 'x');
 
-    // Inner landscaped courtyard garden inside Old Academic
-    addBox(g, 40, 0.16, 18, mats.grassCampus, -63, 0.08, 54, false, true);
-    addBox(g, 40, 0.2, 2.2, mats.brickPath, -63, 0.1, 54, false, true);
-    addBox(g, 2.2, 0.2, 18, mats.brickPath, -63, 0.1, 54, false, true);
-    // Small courtyard planter circle
-    const planGeo = trackGeo(new THREE.CylinderGeometry(3.2, 3.4, 0.5, 16));
-    const planter = new THREE.Mesh(planGeo, mats.stuccoCream);
-    planter.position.set(-63, 0.25, 54);
-    g.add(planter);
-    const bushGeo = trackGeo(new THREE.CylinderGeometry(2.7, 2.7, 0.28, 16));
-    const bush = new THREE.Mesh(bushGeo, mats.grassFootball);
-    bush.position.set(-63, 0.48, 54);
-    g.add(bush);
+    // North & south landscaped courtyard lawns inside the H arms
+    addBox(g, 28, 0.14, 15, mats.grassCampus, -70, 0.07, 41.5, false, true);
+    addBox(g, 28, 0.14, 15, mats.grassCampus, -70, 0.07, 66.5, false, true);
+    addBox(g, 3.2, 0.18, 22, mats.brickPath, -70, 0.09, 39, false, true);
+    addBox(g, 3.2, 0.18, 15, mats.brickPath, -70, 0.09, 66.5, false, true);
 
-    // North grand entrance portico facing Main Gate road
-    addBox(g, 12.6, 4.6, 3.2, mats.stuccoCream, -63, 2.3, 32.8);
-    addBox(g, 13.4, 0.5, 3.9, mats.brick, -63, 4.85, 32.8);
+    // North main entrance portico on central bridge facing Main Gate road
+    addBox(g, 9.4, 4.1, 2.6, mats.stuccoCream, -70, 2.05, 47.8);
+    addBox(g, 10.2, 0.45, 3.2, mats.brick, -70, 4.32, 47.8);
+
     addSign(
       g,
       'OLD ACADEMIC BUILDING',
-      'HERITAGE QUADRANGLE',
+      '2-STOREY H-BLOCK',
       '#1e2621',
       '#f4f1ea',
       '#e6c84a',
-      11.2,
-      1.45,
-      -63,
-      9.45,
-      33.92,
+      10.4,
+      1.35,
+      -70,
+      9.15,
+      48.88,
       Math.PI
     );
 
-    addRoofDetails(g, -46, rN, 39.5, true);
-    addHitProxy('old-academic', -63, 5, 54, 62, 10.5, 40);
+    addRoofDetails(g, -51, rE, 42, true);
+    addHitProxy('old-academic', -70, 4.8, 54, 48, 10, 40);
   }
 
   // ===========================================================================
-  // 6. PARADE GROUND + BASKETBALL — Red block (-17, -1)
+  // 6. PARADE GROUND + 5 BASKETBALL COURTS + 2 TENNIS COURTS — Red block (-17, -1)
   //    Bounds: x: -44..+9 (53), z: -15..+13 (28)
-  //    Neatly split by service road at x: -29 (w=4.5) with West Parade + East Dual Courts
   // ===========================================================================
   {
     const g = new THREE.Group();
     group.add(g);
 
-    // West section: Ceremonial Parade Deck (x: -44..-31.5 -> w=12.5, cx=-37.75)
-    addBox(g, 12.5, 0.18, 28, mats.paradeRed, -37.75, 0.09, -1, false, true);
+    // West section: Open Ceremonial Parade Ground drill apron (x: -44..-31.5 -> 12.5x28)
     addBox(g, 12.9, 0.12, 28.4, mats.concrete, -37.75, 0.06, -1, false, true);
+    addBox(g, 12.5, 0.18, 28, mats.paradeRed, -37.75, 0.09, -1, false, true);
+
+    // Subtle crisp parade drill formation lines
+    for (let dz = -10; dz <= 8; dz += 4.5) {
+      addBox(g, 7.6, 0.02, 0.14, mats.stuccoCream, -36.5, 0.19, dz, false, true);
+    }
 
     // White saluting dais on west parade edge
-    addBox(g, 3.4, 0.55, 8.2, mats.stuccoCream, -42.5, 0.36, -1);
-    addBox(g, 2.8, 0.15, 7.6, mats.ccrOrange, -42.5, 0.68, -1);
+    addBox(g, 3.0, 0.52, 7.8, mats.stuccoCream, -42.4, 0.34, -1);
+    addBox(g, 2.5, 0.14, 7.2, mats.ccrOrange, -42.4, 0.65, -1);
 
-    // Ceremonial flagpoles (BD, CCR, 3 House colors)
-    addFlag(g, 'bd', -42.5, 0.68, -1, 12.5, 0.0);
-    addFlag(g, 'ccr', -42.5, 0.68, -3.5, 11.0, 1.3);
-    addFlag(g, 'blue', -42.5, 0.68, 1.8, 9.6, 2.4);
-
-    // East section: Dual Basketball Courts + Parade Apron (x: -26.5..+9 -> w=35.5, cx=-8.75)
+    // East section: 5 Basketball Courts (north row) + 2 Tennis Courts (south row)
     addBox(g, 35.9, 0.12, 28.4, mats.concrete, -8.75, 0.06, -1, false, true);
     addBox(g, 35.5, 0.18, 28, mats.paradeRed, -8.75, 0.09, -1, false, true);
 
-    // Painted dual basketball court surface overlay
-    const courtGeo = trackGeo(new THREE.PlaneGeometry(32.8, 22.8));
-    courtGeo.rotateX(-Math.PI / 2);
-    const courtMesh = new THREE.Mesh(courtGeo, mats.courtBasketball);
-    courtMesh.position.set(-8.75, 0.21, -1);
-    courtMesh.receiveShadow = true;
-    g.add(courtMesh);
-
-    // 4 multi-part basketball hoops (2 per court, facing N-S or E-W — matching court lines E-W)
-    const addHoop = (hx: number, hz: number, facingX: number) => {
+    // Helper for multi-part basketball hoop oriented along Z axis (for N-S courts)
+    const addHoopNS = (hx: number, hz: number, facingZ: number) => {
       const hg = new THREE.Group();
       hg.position.set(hx, 0.18, hz);
       // Pole
-      addBox(hg, 0.18, 3.6, 0.18, mats.iron, 0, 1.8, 0);
+      addBox(hg, 0.14, 2.85, 0.14, mats.iron, 0, 1.425, 0);
       // Support arm
-      addBox(hg, 1.15, 0.14, 0.14, mats.iron, facingX * 0.55, 3.2, 0);
+      addBox(hg, 0.11, 0.11, 0.85, mats.iron, 0, 2.55, facingZ * 0.42);
       // Backboard
-      addBox(hg, 0.12, 1.15, 1.8, mats.stuccoCream, facingX * 1.12, 3.3, 0);
+      addBox(hg, 1.32, 0.82, 0.09, mats.stuccoCream, 0, 2.65, facingZ * 0.84);
       // Rim ring
-      const rimGeo = trackGeo(new THREE.TorusGeometry(0.24, 0.03, 6, 16));
+      const rimGeo = trackGeo(new THREE.TorusGeometry(0.18, 0.025, 6, 14));
       rimGeo.rotateX(Math.PI / 2);
       const rim = new THREE.Mesh(rimGeo, mats.ccrOrange);
-      rim.position.set(facingX * 1.42, 3.02, 0);
+      rim.position.set(0, 2.4, facingZ * 1.08);
       hg.add(rim);
       g.add(hg);
     };
 
-    // Court 1 hoops (left half of east pad: center ~ -17)
-    addHoop(-24.4, -1, 1);
-    addHoop(-9.8, -1, -1);
-    // Court 2 hoops (right half of east pad: center ~ -0.5)
-    addHoop(-7.7, -1, 1);
-    addHoop(6.9, -1, -1);
+    // --- 5 Basketball Courts side-by-side (North row: z center = -8.1) ---
+    const bCourtW = 5.9;
+    const bCourtD = 11.4;
+    const bGap = 0.95;
+    const bTotalW = 5 * bCourtW + 4 * bGap;
+    const bStartX = -8.75 - bTotalW / 2 + bCourtW / 2;
+    const bCenterZ = -8.1;
 
-    // Small subtle connecting red pedestrian apron across the service road at z=-1
+    for (let i = 0; i < 5; i++) {
+      const cx = bStartX + i * (bCourtW + bGap);
+      const cg = trackGeo(new THREE.PlaneGeometry(bCourtW, bCourtD));
+      cg.rotateX(-Math.PI / 2);
+      const cm = new THREE.Mesh(cg, mats.courtBasketball);
+      cm.position.set(cx, 0.205, bCenterZ);
+      cm.receiveShadow = true;
+      g.add(cm);
+
+      // North & South hoops on each of the 5 basketball courts (10 hoops total)
+      addHoopNS(cx, bCenterZ - bCourtD / 2 - 0.18, 1);
+      addHoopNS(cx, bCenterZ + bCourtD / 2 + 0.18, -1);
+    }
+
+    // --- 2 Tennis Courts side-by-side (South row: z center = +6.3) ---
+    const tCourtW = 15.6;
+    const tCourtD = 8.4;
+    const tGap = 1.8;
+    const tTotalW = 2 * tCourtW + tGap;
+    const tStartX = -8.75 - tTotalW / 2 + tCourtW / 2;
+    const tCenterZ = 6.3;
+
+    const tennisNetMat = new THREE.MeshStandardMaterial({
+      color: 0x1c1f22,
+      roughness: 0.9,
+      transparent: true,
+      opacity: 0.72,
+      side: THREE.DoubleSide,
+    });
+    mats.materials.push(tennisNetMat);
+
+    for (let i = 0; i < 2; i++) {
+      const cx = tStartX + i * (tCourtW + tGap);
+      const tg = trackGeo(new THREE.PlaneGeometry(tCourtW, tCourtD));
+      tg.rotateX(-Math.PI / 2);
+      const tm = new THREE.Mesh(tg, mats.courtTennis);
+      tm.position.set(cx, 0.205, tCenterZ);
+      tm.receiveShadow = true;
+      g.add(tm);
+
+      // Tennis net running N-S across the center of each E-W court
+      addBox(g, 0.11, 0.92, 0.11, mats.iron, cx, 0.64, tCenterZ - 3.55);
+      addBox(g, 0.11, 0.92, 0.11, mats.iron, cx, 0.64, tCenterZ + 3.55);
+      // Net mesh
+      addBox(g, 0.04, 0.72, 7.0, tennisNetMat, cx, 0.56, tCenterZ, false, false);
+      // White top net tape
+      addBox(g, 0.08, 0.08, 7.08, mats.stuccoCream, cx, 0.94, tCenterZ, false, false);
+    }
+
+    // Connecting red pedestrian apron across the internal service road
     addBox(g, 5.2, 0.09, 28, mats.paradeRed, -29, 0.045, -1, false, true);
 
     addHitProxy('parade-basketball', -17, 2.2, -1, 53, 5, 28);
@@ -690,85 +734,311 @@ export function buildCampusBuildings(mats: CampusMaterials): BuildingsResult {
   }
 
   // ===========================================================================
-  // 8. HOUSES — Iconic 3-Storey Dark-Maroon H-Shaped Residential Block
-  //    West wing (Omar Faruque — Blue):   x:-25..-14, z:+33..+75 (11x42)
-  //    East wing (Jahangir — Green):      x:+11..+21, z:+33..+67 (10x34)
-  //    Center bridge (Titumir — Yellow):  x:-14..+11, z:+44..+54 (25x10)
-  //    South central stem:                x:-5..+4,   z:+54..+68 (9x14)
+  // 8. HOUSES — Iconic 3-Storey H-Shaped Residential Block
+  //    Divided strictly BY FLOOR (matching image_724a75ca.png):
+  //      Ground Floor (1st): Birshrestho Jahangir House (BJH) — GREEN
+  //      Middle Floor (2nd): Titumir House (TH)               — YELLOW
+  //      Top Floor    (3rd): Omar Faruque House (OFH)         — BLUE
+  //    West wing: x:-25..-14, z:+33..+75 (11x42)
+  //    East wing: x:+11..+21, z:+33..+67 (10x34)
+  //    Bridge:    x:-14..+11, z:+44..+54 (25x10)
+  //    Stem:      x:-5..+4,   z:+54..+68 (9x14)
   // ===========================================================================
   {
     const g = new THREE.Group();
     group.add(g);
 
-    const wRoof = addModernistWing(g, 11, 42, -19.5, 54, 3, mats.maroonBrick, mats.stuccoCream, 3.65, 'z');
-    const eRoof = addModernistWing(g, 10, 34, 16, 50, 3, mats.maroonBrick, mats.stuccoCream, 3.65, 'z');
-    const cRoof = addModernistWing(g, 25, 10, -1.5, 49, 3, mats.maroonBrick, mats.stuccoCream, 3.65, 'x');
-    addModernistWing(g, 9, 14, -0.5, 61, 3, mats.maroonBrick, mats.stuccoCream, 3.45, 'z');
+    const floorH = 3.65;
+    // Helper that wraps a house wing in BJH (Green ground), TH (Yellow mid), OFH (Blue top)
+    const addFloorCodedHouseWing = (
+      w: number,
+      d: number,
+      x: number,
+      z: number,
+      orientAxis: 'x' | 'z'
+    ) => {
+      const topY = addModernistWing(g, w, d, x, z, 3, mats.mosqueWhite, mats.stuccoCream, floorH, orientAxis);
 
-    // House color fascia emblems & flags identifying each House wing
-    addBox(g, 11.4, 0.85, 0.55, mats.houseBlue, -19.5, wRoof - 0.15, 32.85);
-    addBox(g, 11.4, 0.85, 0.55, mats.houseBlue, -19.5, wRoof - 0.15, 75.15);
-    addBox(g, 10.4, 0.85, 0.55, mats.houseGreen, 16, eRoof - 0.15, 32.85);
-    addBox(g, 10.4, 0.85, 0.55, mats.houseGreen, 16, eRoof - 0.15, 67.15);
-    addBox(g, 20.0, 0.85, 0.55, mats.houseYellow, -1.5, cRoof - 0.15, 43.85);
+      // Maroon parapet cap lip (honors the dark-maroon Houses map legend)
+      addBox(g, w + 0.52, 0.36, d + 0.52, mats.maroonBrick, x, topY + 0.58, z);
 
+      // Color-coded horizontal floor bands on ALL sides of the wing:
+      // floor 0 (ground) = BJH Green, floor 1 (mid) = TH Yellow, floor 2 (top) = OFH Blue
+      const floorMats: THREE.Material[] = [
+        mats.houseGreen,
+        mats.houseYellow,
+        mats.houseBlue,
+      ];
+      floorMats.forEach((fMat, f) => {
+        const bandY = 0.55 + f * floorH + 0.62;
+        addBox(g, w + 0.24, 1.05, d + 0.24, fMat, x, bandY, z, false, false);
+        // Subtle crisp color fascia right beneath each floor slab overhang
+        const edgeY = 0.55 + (f + 1) * floorH - 0.16;
+        addBox(g, w + 0.9, 0.24, d + 0.9, fMat, x, edgeY, z, false, false);
+      });
+
+      return topY;
+    };
+
+    const wRoof = addFloorCodedHouseWing(11, 42, -19.5, 54, 'z');
+    const eRoof = addFloorCodedHouseWing(10, 34, 16, 50, 'z');
+    const cRoof = addFloorCodedHouseWing(25, 10, -1.5, 49, 'x');
+    addFloorCodedHouseWing(9, 14, -0.5, 61, 'z');
+
+    // Clear floor-by-floor House signage on West facade facing Shaheed Minar (like image_724a75ca.png)
     addSign(
       g,
-      'OMAR FARUQUE',
-      'BLUE HOUSE · 3 STOREY',
-      '#153566',
-      '#f4f1ea',
-      '#7cb1f5',
-      8.0,
-      1.2,
-      -19.5,
-      12.3,
-      32.92,
-      Math.PI
-    );
-    addSign(
-      g,
-      'BIRSHRESTHO JAHANGIR',
-      'GREEN HOUSE · 3 STOREY',
-      '#14462c',
-      '#f4f1ea',
-      '#73cf9c',
-      8.4,
-      1.2,
-      16,
-      12.3,
-      32.92,
-      Math.PI
+      'OMAR FARUQUE HOUSE',
+      'OFH · TOP FLOOR (BLUE)',
+      '#154b8a',
+      '#f4f8ff',
+      '#8bc2ff',
+      11.0,
+      1.0,
+      -25.18,
+      0.55 + 2 * floorH + 2.9,
+      54,
+      -Math.PI / 2
     );
     addSign(
       g,
       'TITUMIR HOUSE',
-      'YELLOW WING',
-      '#5c4109',
-      '#fff8eb',
-      '#f2c952',
-      7.4,
-      1.15,
-      -1.5,
-      12.3,
-      43.92,
+      'TH · MIDDLE FLOOR (YELLOW)',
+      '#8c6607',
+      '#fffbe6',
+      '#f5d142',
+      10.4,
+      1.0,
+      -25.18,
+      0.55 + 1 * floorH + 2.9,
+      54,
+      -Math.PI / 2
+    );
+    addSign(
+      g,
+      'BIRSHRESTHO JAHANGIR HOUSE',
+      'BJH · GROUND FLOOR (GREEN)',
+      '#115230',
+      '#f2fff7',
+      '#68d69a',
+      11.6,
+      1.0,
+      -25.18,
+      0.55 + 0 * floorH + 2.9,
+      54,
+      -Math.PI / 2
+    );
+
+    // Compact floor signage on North facade facing Main Gate road
+    addSign(
+      g,
+      'OFH · BLUE',
+      'TOP FLOOR',
+      '#154b8a',
+      '#f4f8ff',
+      '#8bc2ff',
+      6.8,
+      0.9,
+      -19.5,
+      0.55 + 2 * floorH + 2.8,
+      32.82,
+      Math.PI
+    );
+    addSign(
+      g,
+      'TH · YELLOW',
+      'MIDDLE FLOOR',
+      '#8c6607',
+      '#fffbe6',
+      '#f5d142',
+      6.8,
+      0.9,
+      -19.5,
+      0.55 + 1 * floorH + 2.8,
+      32.82,
+      Math.PI
+    );
+    addSign(
+      g,
+      'BJH · GREEN',
+      'GROUND FLOOR',
+      '#115230',
+      '#f2fff7',
+      '#68d69a',
+      6.8,
+      0.9,
+      -19.5,
+      0.55 + 0 * floorH + 2.8,
+      32.82,
       Math.PI
     );
 
-    // Courtyard paved plazas inside north & south arms of H
+    // Restored north & south courtyard plazas inside the H-Houses arms
     addBox(g, 24, 0.12, 10, mats.brickPath, -1.5, 0.06, 38.5, false, true);
     addBox(g, 14, 0.12, 14, mats.brickPath, -9.5, 0.06, 61, false, true);
     addBox(g, 8, 0.12, 14, mats.brickPath, 7.5, 0.06, 61, false, true);
 
-    // House flags on rooftop
-    addFlag(g, 'blue', -19.5, wRoof, 36, 7.2, 0.4);
-    addFlag(g, 'yellow', -1.5, cRoof, 49, 7.8, 1.5);
-    addFlag(g, 'green', 16, eRoof, 36, 7.2, 2.7);
+    // Iconic red rooftop "CCR" signage facing West (above Shaheed Minar) & North
+    addSign(
+      g,
+      'CCR',
+      '',
+      '#d93c28',
+      '#fff8eb',
+      '#ff9e42',
+      5.4,
+      1.75,
+      -23.5,
+      wRoof + 1.65,
+      54,
+      -Math.PI / 2
+    );
+    addSign(
+      g,
+      'CCR',
+      '',
+      '#d93c28',
+      '#fff8eb',
+      '#ff9e42',
+      5.2,
+      1.65,
+      -19.5,
+      wRoof + 1.65,
+      34.5,
+      Math.PI
+    );
+
+    // Three House flags on rooftop (Blue OFH, Yellow TH, Green BJH)
+    addFlag(g, 'blue', -19.5, wRoof, 41, 7.0, 0.4);
+    addFlag(g, 'yellow', -1.5, cRoof, 49, 7.6, 1.5);
+    addFlag(g, 'green', 16, eRoof, 36, 7.0, 2.7);
 
     addRoofDetails(g, -19.5, wRoof, 64, true);
     addRoofDetails(g, 16, eRoof, 58, true);
 
     addHitProxy('houses-block', -2, 6.5, 51, 46, 13.5, 43);
+  }
+
+  // ===========================================================================
+  // 8B. CENTRAL SHAHEED MINAR — Centered between H-Shaped Old Academic (-46)
+  //     and H-Shaped Houses (-25), facing West (-X) with Houses behind it
+  //     Modeled faithfully after uploaded image_724a75ca.png
+  // ===========================================================================
+  {
+    const sm = new THREE.Group();
+    sm.position.set(-35.5, 0, 54);
+    // Rotate so monument front faces West (-X) toward Old Academic H-Building
+    // while the 3-floor BJH/TH/OFH Houses rise straight behind it (East +X)
+    sm.rotation.y = Math.PI / 2;
+    group.add(sm);
+
+    // Red tiled approach walkways:
+    // West toward Old Academic East wing (local -Z maps to world -X)
+    addBox(sm, 3.6, 0.08, 6.2, mats.shahidRed, 0, 0.04, -7.8, false, true);
+    // East toward Houses West wing (local +Z maps to world +X)
+    addBox(sm, 3.6, 0.08, 6.0, mats.shahidRed, 0, 0.04, 7.8, false, true);
+    // Front north-south promenade strip parallel to monument (local X axis)
+    addBox(sm, 24.0, 0.07, 1.6, mats.shahidRed, 0, 0.035, -6.2, false, true);
+
+    // Helper for elongated octagonal stepped podium tier
+    const makeOctagonTier = (halfW: number, halfD: number, chamfer: number, height: number, yBase: number) => {
+      const s = new THREE.Shape();
+      s.moveTo(-halfW + chamfer, -halfD);
+      s.lineTo(halfW - chamfer, -halfD);
+      s.lineTo(halfW, -halfD + chamfer);
+      s.lineTo(halfW, halfD - chamfer);
+      s.lineTo(halfW - chamfer, halfD);
+      s.lineTo(-halfW + chamfer, halfD);
+      s.lineTo(-halfW, halfD - chamfer);
+      s.lineTo(-halfW, -halfD + chamfer);
+      s.closePath();
+
+      const geo = trackGeo(
+        new THREE.ExtrudeGeometry(s, { depth: height, bevelEnabled: false })
+      );
+      geo.rotateX(Math.PI / 2);
+      const m = new THREE.Mesh(geo, mats.shahidRed);
+      m.position.y = yBase + height;
+      m.castShadow = true;
+      m.receiveShadow = true;
+      sm.add(m);
+    };
+
+    // 4-tier stepped red octagonal platform (matching photo steps)
+    makeOctagonTier(8.2, 4.9, 1.9, 0.24, 0.0);
+    makeOctagonTier(7.6, 4.35, 1.75, 0.24, 0.24);
+    makeOctagonTier(7.0, 3.8, 1.6, 0.24, 0.48);
+    makeOctagonTier(6.4, 3.25, 1.45, 0.24, 0.72);
+
+    const deckY = 0.96;
+
+    // Crimson red circular sun disc behind center tall frame
+    const sunDiscMat = new THREE.MeshStandardMaterial({
+      color: 0xd11d24,
+      roughness: 0.62,
+      metalness: 0.02,
+    });
+    mats.materials.push(sunDiscMat);
+    const discGeo = trackGeo(new THREE.CylinderGeometry(2.05, 2.05, 0.22, 32));
+    discGeo.rotateX(Math.PI / 2);
+    const disc = new THREE.Mesh(discGeo, sunDiscMat);
+    disc.position.set(0, deckY + 2.25, 0.9);
+    disc.castShadow = true;
+    sm.add(disc);
+
+    // Helper for a white Shaheed Minar frame with crisp dark trim edge
+    const trimEdgeMat = new THREE.MeshStandardMaterial({
+      color: 0x3b2c2d,
+      roughness: 0.75,
+    });
+    mats.materials.push(trimEdgeMat);
+
+    const addFrame = (
+      cx: number,
+      cz: number,
+      pillarOffsetsX: number[],
+      height: number,
+      pillarW: number,
+      pillarD: number,
+      tiltForward = false
+    ) => {
+      const fg = new THREE.Group();
+      fg.position.set(cx, deckY, cz);
+      const minX = Math.min(...pillarOffsetsX);
+      const maxX = Math.max(...pillarOffsetsX);
+      const beamW = maxX - minX + pillarW;
+
+      pillarOffsetsX.forEach((ox) => {
+        addBox(fg, pillarW, height, pillarD, mats.mosqueWhite, ox, height / 2, 0);
+        addBox(fg, 0.04, height, pillarD + 0.03, trimEdgeMat, ox - pillarW / 2, height / 2, 0, false, false);
+        addBox(fg, 0.04, height, pillarD + 0.03, trimEdgeMat, ox + pillarW / 2, height / 2, 0, false, false);
+      });
+
+      if (tiltForward) {
+        const capGroup = new THREE.Group();
+        capGroup.position.set((minX + maxX) / 2, height - 0.05, 0);
+        capGroup.rotation.x = -0.32;
+        addBox(capGroup, beamW + 0.08, 0.65, pillarD + 0.14, mats.mosqueWhite, 0, 0.3, -0.06);
+        addBox(capGroup, beamW + 0.1, 0.07, pillarD + 0.18, trimEdgeMat, 0, 0.63, -0.06, false, false);
+        fg.add(capGroup);
+      } else {
+        addBox(fg, beamW + 0.04, 0.38, pillarD + 0.04, mats.mosqueWhite, (minX + maxX) / 2, height + 0.16, 0);
+        addBox(fg, beamW + 0.08, 0.05, pillarD + 0.08, trimEdgeMat, (minX + maxX) / 2, height + 0.36, 0, false, false);
+      }
+
+      sm.add(fg);
+    };
+
+    // Center tall 4-pillar portal frame (exact structure from image_724a75ca.png)
+    addFrame(0, 0.25, [-1.42, -0.47, 0.47, 1.42], 3.95, 0.34, 0.42, true);
+    // Mid-left & mid-right medium twin-pillar frames
+    addFrame(-3.1, 0.0, [-0.52, 0.52], 3.2, 0.3, 0.36, false);
+    addFrame(3.1, 0.0, [-0.52, 0.52], 3.2, 0.3, 0.36, false);
+    // Far-left & far-right short twin-pillar frames
+    addFrame(-5.1, -0.25, [-0.46, 0.46], 2.55, 0.27, 0.32, false);
+    addFrame(5.1, -0.25, [-0.46, 0.46], 2.55, 0.27, 0.32, false);
+
+    addHitProxy('shahid-minar', -35.5, 3.2, 54, 11, 7, 17);
   }
 
   // ===========================================================================
@@ -821,48 +1091,46 @@ export function buildCampusBuildings(mats: CampusMaterials): BuildingsResult {
   }
 
   // ===========================================================================
-  // 10. DINING HALL — Orange rectangle bottom-center (13, 73.5)
+  // 10. DINING HALL — Single-storey orange hall shifted east toward Hospital (17.2, 73.5)
   // ===========================================================================
   {
     const g = new THREE.Group();
-    g.position.set(13, 0, 73.5);
+    g.position.set(17.2, 0, 73.5);
     group.add(g);
 
-    addContactShadow(g, 18.5, 9.5, 0, 0);
-    addBox(g, 18.4, 0.45, 9.4, mats.concrete, 0, 0.225, 0);
-    addBox(g, 17.6, 5.4, 8.6, mats.diningOrange, 0, 3.15, 0);
-    addBox(g, 18.4, 0.45, 9.4, mats.stuccoCream, 0, 6.0, 0);
+    addContactShadow(g, 16.5, 9.5, 0, 0);
+    // Low 1-floor plinth & orange masonry walls
+    addBox(g, 16.2, 0.35, 9.2, mats.concrete, 0, 0.175, 0);
+    addBox(g, 15.5, 3.55, 8.6, mats.diningOrange, 0, 2.125, 0);
+    // Crisp flat single-storey concrete cornice roof overhang (no 2nd floor monitor)
+    addBox(g, 16.4, 0.38, 9.5, mats.stuccoCream, 0, 4.05, 0);
+    addBox(g, 15.8, 0.18, 8.9, mats.roofTile, 0, 4.3, 0, false, true);
 
-    // Clerestory roof monitor with warm windows
-    addBox(g, 13.8, 1.35, 4.4, mats.stuccoCream, 0, 6.85, 0);
-    addBox(g, 12.8, 0.72, 4.52, mats.windowGlow, 0, 6.85, 0, false, false);
-    addBox(g, 14.4, 0.35, 5.0, mats.roofTile, 0, 7.65, 0);
+    // Single-floor ribbon window bays
+    addBox(g, 12.8, 1.45, 0.2, mats.windowGlow, 0, 2.25, 4.32, false, false);
+    addBox(g, 12.8, 1.45, 0.2, mats.windowGlow, 0, 2.25, -4.32, false, false);
 
-    // Window bays
-    addBox(g, 14.6, 1.85, 0.2, mats.windowGlow, 0, 3.4, 4.32, false, false);
-    addBox(g, 14.6, 1.85, 0.2, mats.windowGlow, 0, 3.4, -4.32, false, false);
-
-    // North portico facing Houses
-    addBox(g, 5.6, 0.3, 1.8, mats.stuccoCream, 0, 3.6, -5.0);
-    addBox(g, 0.28, 3.6, 0.28, mats.stuccoCream, -2.4, 1.8, -5.7);
-    addBox(g, 0.28, 3.6, 0.28, mats.stuccoCream, 2.4, 1.8, -5.7);
+    // Covered north portico facing Houses courtyard
+    addBox(g, 5.2, 0.26, 1.7, mats.stuccoCream, 0, 3.15, -5.0);
+    addBox(g, 0.26, 3.15, 0.26, mats.stuccoCream, -2.2, 1.575, -5.65);
+    addBox(g, 0.26, 3.15, 0.26, mats.stuccoCream, 2.2, 1.575, -5.65);
 
     addSign(
       g,
       'DINING HALL',
-      'CADET MESS',
+      'CADET MESS · 1 FLOOR',
       '#5b2e0b',
       '#fff8eb',
       '#f2a65a',
-      7.2,
-      1.15,
+      6.6,
+      0.98,
       0,
-      5.1,
+      3.55,
       4.34,
       0
     );
 
-    addHitProxy('dining-hall', 13, 4, 73.5, 19, 8.5, 10);
+    addHitProxy('dining-hall', 17.2, 2.6, 73.5, 16.5, 5.5, 10);
   }
 
   // ===========================================================================
