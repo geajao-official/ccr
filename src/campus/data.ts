@@ -157,9 +157,9 @@ export const CAMPUS_LANDMARKS: CampusLandmark[] = [
     category: 'academic',
     subtitle: '2-Storey East-West Heritage Block',
     description:
-      'Historic 2-storey academic building south of the Main Gate road and west of the H-shaped Houses. A long north wing and a shorter south-east wing run east–west, joined by a north–south bridge.',
+      'Historic 2-storey academic building south of the Main Gate road and west of the H-shaped Houses. A long north wing and a shorter south-west wing run east–west, joined by a north–south bridge.',
     highlights: [
-      'H-shaped plan turned east–west, without the south-west leg',
+      'H-shaped plan turned east–west, without the south-east leg',
       'Full-length north wing and half-length south wing',
       'Bridge with lawns to the west and east',
     ],

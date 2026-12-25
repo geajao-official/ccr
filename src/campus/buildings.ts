@@ -485,13 +485,13 @@ export function buildCampusBuildings(mats: CampusMaterials): BuildingsResult {
     // North long wing: x:-94..-46, z:34..44
     const rN = addModernistWing(g, 48, 10, -70, 39, 2, mats.oldAcademic, mats.stuccoCream, 3.85, 'x');
     // South wing, east half only: x:-75..-46, z:64..74
-    addModernistWing(g, 29, 10, -60.5, 69, 2, mats.oldAcademic, mats.stuccoCream, 3.85, 'x');
+    addModernistWing(g, 29, 10, -79.5, 69, 2, mats.oldAcademic, mats.stuccoCream, 3.85, 'x');
     // North-south connecting bridge: x:-75..-65, z:44..64
     addModernistWing(g, 10, 20, -70, 54, 2, mats.oldAcademic, mats.stuccoCream, 3.85, 'z');
 
     // Lawns west and east of the bridge
-    addBox(g, 19, 0.14, 30, mats.grassCampus, -84.5, 0.07, 59, false, true);
-    addBox(g, 19, 0.14, 20, mats.grassCampus, -55.5, 0.07, 54, false, true);
+    addBox(g, 19, 0.14, 20, mats.grassCampus, -84.5, 0.07, 54, false, true);
+    addBox(g, 19, 0.14, 30, mats.grassCampus, -55.5, 0.07, 59, false, true);
     addBox(g, 19, 0.18, 3.2, mats.brickPath, -84.5, 0.09, 54, false, true);
     addBox(g, 19, 0.18, 3.2, mats.brickPath, -55.5, 0.09, 54, false, true);
 

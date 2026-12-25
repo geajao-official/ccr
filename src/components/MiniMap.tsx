@@ -161,7 +161,7 @@ export default function MiniMap({
 
           {/* Old Academic: east-west H without its south-west leg */}
           <rect {...mapRect(-94, 34, -46, 44)} fill="#f2d024" stroke="#111" strokeWidth={0.7} />
-          <rect {...mapRect(-75, 64, -46, 74)} fill="#f2d024" stroke="#111" strokeWidth={0.7} />
+          <rect {...mapRect(-94, 64, -65, 74)} fill="#f2d024" stroke="#111" strokeWidth={0.7} />
           <rect {...mapRect(-75, 44, -65, 64)} fill="#f2d024" stroke="#111" strokeWidth={0.7} />
 
           {/* 3-Storey H-Shaped Houses (floor-coded BJH Green / TH Yellow / OFH Blue) */}
