@@ -481,22 +481,22 @@ export function buildCampusBuildings(mats: CampusMaterials): BuildingsResult {
     const g = new THREE.Group();
     group.add(g);
 
-    // West long wing (Main Gate side): x:-94..-84 (10x40)
-    addModernistWing(g, 10, 40, -89, 54, 2, mats.oldAcademic, mats.stuccoCream, 3.85, 'z');
-    // East long wing (Houses & Shaheed Minar side): x:-56..-46 (10x40)
-    const rE = addModernistWing(g, 10, 40, -51, 54, 2, mats.oldAcademic, mats.stuccoCream, 3.85, 'z');
-    // Central connecting bridge: x:-84..-56 (28x10)
-    addModernistWing(g, 28, 10, -70, 54, 2, mats.oldAcademic, mats.stuccoCream, 3.85, 'x');
+    // H turned to run east-west, with the north-west leg removed.
+    // North wing, east half only: x:-75..-46, z:34..44
+    const rN = addModernistWing(g, 29, 10, -60.5, 39, 2, mats.oldAcademic, mats.stuccoCream, 3.85, 'x');
+    // South long wing: x:-94..-46, z:64..74
+    addModernistWing(g, 48, 10, -70, 69, 2, mats.oldAcademic, mats.stuccoCream, 3.85, 'x');
+    // North-south connecting bridge: x:-75..-65, z:44..64
+    addModernistWing(g, 10, 20, -70, 54, 2, mats.oldAcademic, mats.stuccoCream, 3.85, 'z');
+    addModernistWing(g, 19, 20, -84.5, 54, 2, mats.oldAcademic, mats.stuccoCream, 3.85, 'z');
 
-    // North & south landscaped courtyard lawns inside the H arms
-    addBox(g, 28, 0.14, 15, mats.grassCampus, -70, 0.07, 41.5, false, true);
-    addBox(g, 28, 0.14, 15, mats.grassCampus, -70, 0.07, 66.5, false, true);
-    addBox(g, 3.2, 0.18, 22, mats.brickPath, -70, 0.09, 39, false, true);
-    addBox(g, 3.2, 0.18, 15, mats.brickPath, -70, 0.09, 66.5, false, true);
+    // Lawns west and east of the bridge
+    addBox(g, 19, 0.14, 20, mats.grassCampus, -55.5, 0.07, 54, false, true);
+    addBox(g, 19, 0.18, 3.2, mats.brickPath, -55.5, 0.09, 54, false, true);
 
-    // North main entrance portico on central bridge facing Main Gate road
-    addBox(g, 9.4, 4.1, 2.6, mats.stuccoCream, -70, 2.05, 47.8);
-    addBox(g, 10.2, 0.45, 3.2, mats.brick, -70, 4.32, 47.8);
+    // North main entrance portico facing Main Gate road
+    addBox(g, 9.4, 4.1, 2.6, mats.stuccoCream, -70, 2.05, 32.8);
+    addBox(g, 10.2, 0.45, 3.2, mats.brick, -70, 4.32, 32.8);
 
     addSign(
       g,
@@ -509,11 +509,11 @@ export function buildCampusBuildings(mats: CampusMaterials): BuildingsResult {
       1.35,
       -70,
       9.15,
-      48.88,
+      33.88,
       Math.PI
     );
 
-    addRoofDetails(g, -51, rE, 42, true);
+    addRoofDetails(g, -58, rN, 39, true);
     addHitProxy('old-academic', -70, 4.8, 54, 48, 10, 40);
   }
 
@@ -561,35 +561,26 @@ export function buildCampusBuildings(mats: CampusMaterials): BuildingsResult {
       g.add(hg);
     };
 
-    // --- 5 Basketball Courts side-by-side (North row: z center = -8.1) ---
-    const bCourtW = 5.9;
-    const bCourtD = 11.4;
-    const bGap = 0.95;
-    const bTotalW = 5 * bCourtW + 4 * bGap;
-    const bStartX = -8.75 - bTotalW / 2 + bCourtW / 2;
-    const bCenterZ = -8.1;
+    // --- One row, west to east: tennis, 5 basketball, tennis (all run north-south) ---
+    const bCourtW = 4.5;
+    const tCourtW = 5.1;
+    const courtD = 11.0;
+    const gap = 0.4;
+    const courtZ = -1;
+    const westEdge = -8.75 - (2 * tCourtW + 5 * bCourtW + 6 * gap) / 2;
+    const bStartX = westEdge + tCourtW + gap + bCourtW / 2;
 
     for (let i = 0; i < 5; i++) {
-      const cx = bStartX + i * (bCourtW + bGap);
-      const cg = trackGeo(new THREE.PlaneGeometry(bCourtW, bCourtD));
+      const cx = bStartX + i * (bCourtW + gap);
+      const cg = trackGeo(new THREE.PlaneGeometry(bCourtW, courtD));
       cg.rotateX(-Math.PI / 2);
       const cm = new THREE.Mesh(cg, mats.courtBasketball);
-      cm.position.set(cx, 0.205, bCenterZ);
+      cm.position.set(cx, 0.205, courtZ);
       cm.receiveShadow = true;
       g.add(cm);
-
-      // North & South hoops on each of the 5 basketball courts (10 hoops total)
-      addHoopNS(cx, bCenterZ - bCourtD / 2 - 0.18, 1);
-      addHoopNS(cx, bCenterZ + bCourtD / 2 + 0.18, -1);
+      addHoopNS(cx, courtZ - courtD / 2 - 0.18, 1);
+      addHoopNS(cx, courtZ + courtD / 2 + 0.18, -1);
     }
-
-    // --- 2 Tennis Courts side-by-side (South row: z center = +6.3) ---
-    const tCourtW = 15.6;
-    const tCourtD = 8.4;
-    const tGap = 1.8;
-    const tTotalW = 2 * tCourtW + tGap;
-    const tStartX = -8.75 - tTotalW / 2 + tCourtW / 2;
-    const tCenterZ = 6.3;
 
     const tennisNetMat = new THREE.MeshStandardMaterial({
       color: 0x1c1f22,
@@ -600,22 +591,21 @@ export function buildCampusBuildings(mats: CampusMaterials): BuildingsResult {
     });
     mats.materials.push(tennisNetMat);
 
-    for (let i = 0; i < 2; i++) {
-      const cx = tStartX + i * (tCourtW + tGap);
-      const tg = trackGeo(new THREE.PlaneGeometry(tCourtW, tCourtD));
+    const eastTennisX = westEdge + tCourtW + 5 * bCourtW + 6 * gap + tCourtW / 2;
+    for (const cx of [westEdge + tCourtW / 2, eastTennisX]) {
+      const tg = trackGeo(new THREE.PlaneGeometry(courtD, tCourtW));
       tg.rotateX(-Math.PI / 2);
+      tg.rotateY(Math.PI / 2);
       const tm = new THREE.Mesh(tg, mats.courtTennis);
-      tm.position.set(cx, 0.205, tCenterZ);
+      tm.position.set(cx, 0.205, courtZ);
       tm.receiveShadow = true;
       g.add(tm);
 
-      // Tennis net running N-S across the center of each E-W court
-      addBox(g, 0.11, 0.92, 0.11, mats.iron, cx, 0.64, tCenterZ - 3.55);
-      addBox(g, 0.11, 0.92, 0.11, mats.iron, cx, 0.64, tCenterZ + 3.55);
-      // Net mesh
-      addBox(g, 0.04, 0.72, 7.0, tennisNetMat, cx, 0.56, tCenterZ, false, false);
-      // White top net tape
-      addBox(g, 0.08, 0.08, 7.08, mats.stuccoCream, cx, 0.94, tCenterZ, false, false);
+      // Net running east-west across the middle
+      addBox(g, 0.11, 0.92, 0.11, mats.iron, cx - 2.3, 0.64, courtZ);
+      addBox(g, 0.11, 0.92, 0.11, mats.iron, cx + 2.3, 0.64, courtZ);
+      addBox(g, 4.5, 0.72, 0.04, tennisNetMat, cx, 0.56, courtZ, false, false);
+      addBox(g, 4.6, 0.08, 0.08, mats.stuccoCream, cx, 0.94, courtZ, false, false);
     }
 
     // Connecting red pedestrian apron across the internal service road

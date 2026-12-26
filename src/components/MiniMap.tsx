@@ -132,16 +132,10 @@ export default function MiniMap({
           {/* Parade Ground + 5 Basketball + 2 Tennis Courts (red) */}
           <rect {...mapRect(-44, -15, 9, 13)} fill="#d62828" stroke="#111" strokeWidth={0.7} opacity={0.92} />
           {[0, 1, 2, 3, 4].map((i) => (
-            <rect
-              key={`bb-${i}`}
-              {...mapRect(-25.4 + i * 6.85, -13.8, -19.5 + i * 6.85, -2.4)}
-              fill="#b93f32"
-              stroke="#fff"
-              strokeWidth={0.4}
-            />
+            <rect key={`bb-${i}`} {...mapRect(-20.8 + i * 4.9, -6.5, -16.3 + i * 4.9, 4.5)} fill="#b93f32" stroke="#fff" strokeWidth={0.4} />
           ))}
-          <rect {...mapRect(-25.25, 2.1, -9.65, 10.5)} fill="#1f5b8f" stroke="#fff" strokeWidth={0.45} />
-          <rect {...mapRect(-7.85, 2.1, 7.75, 10.5)} fill="#1f5b8f" stroke="#fff" strokeWidth={0.45} />
+          <rect {...mapRect(-26.3, -6.5, -21.2, 4.5)} fill="#1f5b8f" stroke="#fff" strokeWidth={0.45} />
+          <rect {...mapRect(3.7, -6.5, 8.8, 4.5)} fill="#1f5b8f" stroke="#fff" strokeWidth={0.45} />
 
           {/* Re-draw mid-left vertical road segment over red box like original blueprint */}
           <rect {...mapRect(-31.2, -16, -26.8, 15)} fill="#3b5bdb" opacity={0.85} />
@@ -165,10 +159,11 @@ export default function MiniMap({
             opacity={0.75}
           />
 
-          {/* Old Academic (2-floor H-shaped yellow block bottom-left) */}
-          <rect {...mapRect(-94, 34, -84, 74)} fill="#f2d024" stroke="#111" strokeWidth={0.7} />
-          <rect {...mapRect(-56, 34, -46, 74)} fill="#f2d024" stroke="#111" strokeWidth={0.7} />
-          <rect {...mapRect(-84, 49, -56, 59)} fill="#f2d024" stroke="#111" strokeWidth={0.7} />
+          {/* Old Academic: east-west H without its south-west leg */}
+          <rect {...mapRect(-75, 34, -46, 44)} fill="#f2d024" stroke="#111" strokeWidth={0.7} />
+          <rect {...mapRect(-94, 64, -46, 74)} fill="#f2d024" stroke="#111" strokeWidth={0.7} />
+          <rect {...mapRect(-75, 44, -65, 64)} fill="#f2d024" stroke="#111" strokeWidth={0.7} />
+          <rect {...mapRect(-94, 44, -75, 64)} fill="#f2d024" stroke="#111" strokeWidth={0.7} />
 
           {/* 3-Storey H-Shaped Houses (floor-coded BJH Green / TH Yellow / OFH Blue) */}
           <rect {...mapRect(-25, 33, -14, 75)} fill="#7a1218" stroke="#111" strokeWidth={0.6} />

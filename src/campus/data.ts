@@ -53,7 +53,7 @@ export const COLLEGE_INFO = {
   coordinates: '25°42′45″N 89°15′32″E',
   location: 'Ashratpur, Rangpur Sadar, Bangladesh',
   alumniBody: 'ROCA (Rangpur Old Cadets Association)',
-  referenceMapUrl: '/assets/aistudio/New_Bitmap_image_5b1cb047.bmp',
+  referenceMapUrl: import.meta.env.BASE_URL + 'assets/aistudio/New_Bitmap_image_5b1cb047.bmp',
 };
 
 /**
@@ -155,13 +155,13 @@ export const CAMPUS_LANDMARKS: CampusLandmark[] = [
     name: 'Old Academic Building',
     shortName: 'Old Academic',
     category: 'academic',
-    subtitle: '2-Storey H-Shaped Heritage Block',
+    subtitle: '2-Storey East-West Heritage Block',
     description:
-      'Historic 2-storey H-shaped academic building directly south of the Main Gate road and west of the H-shaped Houses. Its two long north–south wings open toward the Main Gate avenue and the Shaheed Minar lawn between the Academic block and the Houses.',
+      'Historic 2-storey academic building south of the Main Gate road and west of the H-shaped Houses. A long south wing and a shorter north-east wing run east–west, joined by a north–south bridge.',
     highlights: [
-      'True 2-storey H-shaped footprint matching the campus layout',
-      'Two long wings oriented beside the Main Gate & Houses sides',
-      'Central entrance bridge opening to north & south lawns',
+      'H-shaped plan turned east–west, without the north-west leg',
+      'Full-length south wing and half-length north wing',
+      'Bridge with lawns to the west and east',
     ],
     accentColor: '#d9b11e',
     position: { x: -70, y: 9.5, z: 54 },
@@ -199,10 +199,10 @@ export const CAMPUS_LANDMARKS: CampusLandmark[] = [
     category: 'sports',
     subtitle: '5 Basketball Courts · 2 Tennis Courts · Parade Deck',
     description:
-      'Wide terracotta-red ceremonial plaza south of the New Academic Building and north of the Main Gate road. Combines the open Parade Ground drill apron on the west side with 5 regulation basketball courts (north row) and 2 tennis courts (south row).',
+      'Wide terracotta-red ceremonial plaza south of the New Academic Building and north of the Main Gate road. Combines the open Parade Ground drill apron on the west side with 5 basketball courts in a row, with one tennis court on the west side and one on the east.',
     highlights: [
       '5 crisp side-by-side basketball courts with 10 hoops',
-      '2 hardcourt tennis courts with center nets & posts',
+      'A tennis court at each end of the basketball row',
       'Open red parade drill deck & saluting dais on the west',
     ],
     accentColor: '#c92a2a',
